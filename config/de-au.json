@@ -1,6 +1,6 @@
 {
     "country_code": "de",
-    "source_srid": "25832",
+    "source_srid": "3035",
     "target_srid": "3035",
     "target_country_field": "country",
     "target_tables": {
