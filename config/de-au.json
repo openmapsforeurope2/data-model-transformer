@@ -1,257 +1,330 @@
 {
     "country_code": "de",
-    "source_srid": "25832",
+    "source_srid": "5243",
     "target_srid": "3035",
     "target_country_field": "country",
     "target_tables": {
-        "administrative_unit_area_1":{
-            "mock": false,
-            "source_tables":{
-                "vg25_sta": {
-                    "mock": false,
-                    "where": "lkz = 'DE'",
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
-                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1301'" },
-                        "land_cover_type": { "eval": "('coastal_water' if data['objid'] in ['DEBKGVGB00000CEU', 'DEBKGVGB00000CEW'] else 'inland_water' if data['objid'] in ['DEBKGVGB00000CEV', 'DEBKGVGB00000CET'] else 'land_area')" },
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "lkz",
-                        "ars",
-                        "ars_0",
-                        "gen",
-                        "objid"
-                    ]
-                }
-            }
-        },
-        "administrative_unit_area_2":{
-            "mock": false,
-            "source_tables":{
-                "vg25_lan": {
-                    "mock": false,
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
-                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1302'" },
-                        "land_cover_type": { "eval": "('coastal_water' if data['objid'] in ['DEBKGVGB00000CEJ', 'DEBKGVGB00000CEK', 'DEBKGVGB00000CEL', 'DEBKGVGB00000CEO'] else 'inland_water' if data['objid'] in ['DEBKGVGB00000CEN', 'DEBKGVGB00000CER', 'DEBKGVGB00000CES'] else 'land_area')" },
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "ars",
-                        "ars_0",
-                        "gen",
-                        "objid"
-                    ]
-                }
-            }
-        },
-        "administrative_unit_area_3":{
-            "mock": false,
-            "source_tables":{
-                "vg25_rbz": {
-                    "mock": false,
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
-                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1308'" },
-                        "land_cover_type": { "eval": "'land_area'"},
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "ars",
-                        "ars_0",
-                        "gen",
-                        "objid"
-                    ]
-                }
-            }
-        },
-        "administrative_unit_area_4":{
-            "mock": false,
-            "source_tables":{
-                "vg25_krs": {
-                    "mock": false,
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
-                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1310' if data['ibz'] in [45, 46] else '1312' if data['ibz'] in [40, 41] else '-32768'" },
-                        "land_cover_type": { "eval": "'land_area'"},
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "ars",
-                        "ars_0",
-                        "gen",
-                        "ibz",
-                        "objid"
-                    ]
-                }
-            }
-        },
-        "administrative_unit_area_5":{
-            "mock": false,
-            "source_tables":{
-                "vg25_vwg": {
-                    "mock": false,
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
-                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1313' if 50 <= data['ibz'] <= 59 else '1325' if 80 <= data['ibz'] <= 89 else '-32768'" },
-                        "land_cover_type": { "eval": "'land_area'"},
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "ars",
-                        "ars_0",
-                        "ibz",
-                        "gen",
-                        "objid"
-                    ]
-                }
-            }
-        },
-        "administrative_unit_area_6":{
-            "mock": false,
-            "source_tables":{
+        "basic_administrative_geometry": {
+            "mock": true,
+            "source_tables": {
                 "vg25_gem": {
                     "mock": false,
                     "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
+                        "country": { "eval": "'${country_code}'" },
                         "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
-                        "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
-                        "national_level_code": { "eval": "'1314' if data['ibz'] == 62 else '1315' if data['ibz'] in [60,61] else '1316' if data['ibz'] in [64,69] else '1317' if data['ibz'] == 63 else '1321' if data['ibz'] == 65 else '-32768'" },
-                        "land_cover_type": { "eval": "'land_area'"},
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
+                        "shn": { "eval": "'DE' + data['ars_0'] if (data['ars_0'] and data['bsg'] == 1) else 'void_unk'" },
+                        "land_cover_type": { "eval": "'land_area' if str(data['gf']) == '9' else 'inland_water' if str(data['bsg']) == '9' else 'coastal_water'" },
+                        "w_national_identifier": { "eval": "data['objid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
                     },
-                    "geomapping":{
+                    "geomapping": {
                         "geom": {
                             "geom": {
                                 "transform": "ST_Force2D(ST_Multi(${}))"
                             }
                         }
                     },
-                    "fetched_fields":[
+                    "fetched_fields": [
                         "ars",
                         "ars_0",
-                        "ibz",
-                        "gen",
-                        "objid"
+                        "bsg",
+                        "objid",
+                        "gf",
+                        "bsg"
+                    ]
+                },
+                "vg25_lan": {
+                    "mock": false,
+                    "where": "gf = '8'",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "eval": "'DE' + data['ars_0'] if data['ars_0'] else 'void_unk'" },
+                        "land_cover_type": { "eval": "'land_area' if str(data['gf']) == '9' else 'inland_water' if str(data['bsg']) == '9' else 'coastal_water'" },
+                        "w_national_identifier": { "eval": "data['objid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": {
+                                "transform": "ST_Force2D(ST_Multi(${}))"
+                            }
+                        }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "objid",
+                        "gf",
+                        "bsg"
                     ]
                 }
             }
         },
-        "maritime_zone":{
+        "administrative_name": {
+            "mock": true,
+            "source_tables": {
+                "vg25_sta": {
+                    "mock": false,
+                    "where": "gf = '9'",
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'first_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'] if data['gen'] is not None and data['gen'] != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "gf",
+                        "bsg",
+                        "ade",
+                        "fk_s3"
+                    ]
+                },
+                "vg25_lan": {
+                    "mock": false,
+                    "where": "gf = '9'",
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'second_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'] if data['gen'] is not None and data['gen'] != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "gf",
+                        "rgs",
+                        "spr",
+                        "ade",
+                        "fk_s3",
+                        "bsg"
+                    ]
+                },
+                "vg25_rbz": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'third_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'].strip() if data['gen'] is not None and data['gen'].strip() != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "ade",
+                        "fk_s3",
+                        "bsg"
+                    ]
+                },
+                "vg25_krs": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'fourth_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'].strip() if data['gen'] is not None and data['gen'].strip() != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "rgs",
+                        "spr",
+                        "ibz",
+                        "fk_s3",
+                        "ade",
+                        "bsg"
+                    ]
+                },
+                "vg25_vwg": {
+                    "mock": false,
+                    "where": "ars NOT IN ('010539105', '010609014')",
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'fifth_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'].strip() if data['gen'] is not None and data['gen'].strip() != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "rgs",
+                        "spr",
+                        "ibz",
+                        "ade",
+                        "fk_s3",
+                        "bsg"
+                    ]
+                },
+                "vg25_gem": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
+                        "shn": { "function": "de_au_shn" },
+                        "shn_upper": { "function": "de_au_shn_upper" },
+                        "national_level": { "eval": "'sixth_order'" },
+                        "national_level_code": { "function": "de_au_national_level_code" },
+                        "link_to_residence_of_authority": { "eval": "'void_unk'" },
+                        "name": { "function": "de_au_name" },
+                        "label": { "eval": "data['gen'].strip() if data['gen'] is not None and data['gen'].strip() != '' else 'void_unk'" },
+                        "valid_from": { "eval": "data['wsk'] if data['wsk'] else None" },
+                        "valid_to": { "eval": "None" }                        
+                    },
+                    "fetched_fields": [
+                        "ars",
+                        "ars_0",
+                        "gen",
+                        "wsk",
+                        "rgs",
+                        "spr",
+                        "ibz",
+                        "ade",
+                        "fk_s3",
+                        "bsg"
+                    ]
+                }
+            }
+        },
+        "administrative_hierarchy": {
+            "mock": true,
+            "source_tables": {
+                "ebm_isn_de_expanded": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "data['icc'].lower()" },
+                        "national_level": { "function": "de_au_national_level" },
+                        "national_level_name": { "function": "de_au_hierarchy_name" },
+                        "national_level_label": { "eval": "data['desn']" },
+                        "national_level_code": { "eval": "str(data['isn'])" },
+                        "shn_digit": { "eval": "data['shndigit']" },
+                        "statistical_unit": { "function": "xx_au_statistical_unit" }
+                    },
+                    "fetched_fields": [
+                        "icc",
+                        "use",
+                        "desn",
+                        "des_eng",
+                        "isn",
+                        "shndigit",
+                        "su"
+                    ]
+                }
+            }
+        },
+        "relationship_statistical_units": {
             "mock": false,
-            "source_tables":{
+            "source_tables": {
+                "vg25_gem": {
+                    "mock": false,
+                    "where": "gf = '9'",
+                    "mapping": {
+                        "country": { "eval": "'de#lu' if data['bsg'] == 2 else '${country_code}'" },
+                        "shn": { "function": "de_au_shn" },
+                        "lau_code": { "eval": "data['ags_0'] if data['ags_0'] else 'void_unk'" },
+                        "nuts_1_code": { "eval": "data['nuts'][:3] if data['nuts'] and len(data['nuts']) >= 5 else 'void_unk'" },
+                        "nuts_2_code": { "eval": "data['nuts'][:4] if data['nuts'] and len(data['nuts']) >= 5 else 'void_unk'" },
+                        "nuts_3_code": { "eval": "data['nuts'][:5] if data['nuts'] and len(data['nuts']) >= 5 else 'void_unk'" }
+                    },
+                    "fetched_fields": [
+                        "ars_0",
+                        "bsg",
+                        "ade",
+                        "fk_s3",
+                        "ags_0",
+                        "nuts",
+                        "gf"
+                    ]
+                }
+            }
+        },
+        "maritime_zone": {
+            "mock": true,
+            "source_tables": {
                 "vg25_sta": {
                     "mock": false,
                     "where": "lkz = 'DE' AND objid IN ('DEBKGVGB00000CEU', 'DEBKGVGB00000CEW')",
                     "mapping": {
-                        "country": { "eval": "'${country_code}'"  },
+                        "country": { "eval": "'${country_code}'" },
                         "national_code": { "eval": "data['ars'] if data['ars'] != '' and data['ars'] is not None else 'void_unk'" },
-                        "shn": { "eval": "'DE' + data['ars_0']" },
+                        "shn": { "eval": "('DE' + data['ars_0']).ljust(14, '0') if data['ars_0'] else 'void_unk'" },
                         "name": { "function": "de_au_name" },
-                        "label": {"eval": "data['gen'] if data['gen'] != '' and data['gen'] is not None else 'void_unk'" },
+                        "label": { "eval": "data['gen'].strip() if data['gen'] is not None and data['gen'].strip() != '' else 'void_unk'" },
                         "national_level_code": { "eval": "'1301'" },
-                        "zone_type": { "eval": "('territorial_sea')" },
-                        "w_national_identifier": {"eval": "data['objid']"},
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}                 
+                        "zone_type": { "eval": "'territorial_sea'" },
+                        "w_national_identifier": { "eval": "data['objid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
                     },
-                    "geomapping":{
+                    "geomapping": {
                         "geom": {
                             "geom": {
-                                "transform": "ST_Force2D(ST_Multi(${}))"
+                                "transform": "ST_Multi(ST_Force2D(${}))"
                             }
                         }
                     },
-                    "fetched_fields":[
+                    "fetched_fields": [
                         "lkz",
                         "ars",
                         "ars_0",
                         "gen",
-                        "objid"
+                        "objid",
+                        "gf",
+                        "bsg"
                     ]
                 }
             }
