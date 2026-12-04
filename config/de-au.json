@@ -5,7 +5,7 @@
     "target_country_field": "country",
     "target_tables": {
         "basic_administrative_geometry": {
-            "mock": true,
+            "mock": false,
             "source_tables": {
                 "vg25_gem": {
                     "mock": false,
@@ -68,7 +68,7 @@
             }
         },
         "administrative_name": {
-            "mock": true,
+            "mock": false,
             "source_tables": {
                 "vg25_sta": {
                     "mock": false,
@@ -239,7 +239,7 @@
             }
         },
         "administrative_hierarchy": {
-            "mock": true,
+            "mock": false,
             "source_tables": {
                 "ebm_isn_de_expanded": {
                     "mock": false,
@@ -291,7 +291,7 @@
             }
         },
         "maritime_zone": {
-            "mock": true,
+            "mock": false,
             "source_tables": {
                 "vg25_sta": {
                     "mock": false,
