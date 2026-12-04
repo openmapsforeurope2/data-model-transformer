@@ -1,8 +1,5 @@
 # def function_name(context):
 
-    # administrative_hierarchy.national_level_name: Bezeichnung der nationalen Ebene in der
-    # Landessprache (display 1) und auf Englisch (display 0)
-
     name_list = []
 
     de = context['data'].get('desn')

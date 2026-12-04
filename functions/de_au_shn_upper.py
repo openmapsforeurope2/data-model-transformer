@@ -53,8 +53,7 @@
     if ade == 5:
         return kreis.ljust(14, '0')
     # =============================================================================================
-    # BEFRISTETE AUSNAHMEN - nur noch gueltig bis 31.12.2025 (siehe de_au_shn): die beiden gemeindefreien Gebiete
-    # gehoeren zu einem Amt -> uebergeordnete Einheit ist das Amt (Left(SHN, 8) + V-Teil des Amts + 000)
+    # VALID ONLY UNTIL 31.12.2025 (delete afterwards)
     TEMP_V_PART = {'010539105105': '323', '010609014014': '053'}
     if a in TEMP_V_PART:
         return (kreis + TEMP_V_PART[a]).ljust(14, '0')
