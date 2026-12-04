@@ -390,40 +390,6 @@
                 }
             }
         },
-        "shoreline_construction_area":{
-            "mock": false,
-            "source_tables":{
-                "ver06_f": {
-                    "mock": false,
-                    "where": "objart = '53009' AND bwf IN ('2130','2131','2132','2133','2134','2135','2136')",
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'" },
-                        "shoreline_construction_type": { "eval": "'breakwater' if data['bwf'] == '2131' else 'groin' if data['bwf'] == '2132' else 'training_wall' if data['bwf'] == '2133' else 'seawall' if data['bwf'] in ['2130', '2136'] else 'void_unk'" },
-                        "name":{ "function": "de_xx_name" },
-                        "label": { "function" : "de_xx_label"},
-                        "w_national_identifier": { "eval": "data['objid']" },
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}        
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Multi(ST_Translate(ST_Force3D(${}), 0, 0, -1000))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "objid",
-                        "objart",
-                        "nam",
-			            "znm",
-                        "bwf"
-                    ]
-                }
-            }
-        },
         "shoreline_construction_line":{
             "mock": false,
             "source_tables":{
@@ -521,6 +487,35 @@
                         "nam",
                         "znm",
                         "art"
+                    ]
+                }
+            }
+        },
+        "coastline":{
+            "mock": false,
+            "source_tables":{
+                "gew01_f_coastline": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "coastline_type": { "eval": "data['coastline_type']" },
+                        "water_level":{ "eval": "'void_unk'" },
+                        "origin": { "eval" : "'void_unk'"},
+                        "w_national_identifier": { "eval": "'void_unk'" },
+                        "xy_source": { "eval": "'nmca'"},
+                        "z_source": { "eval": "'void_unk'"},
+                        "w_release": { "eval": "1"},
+                        "w_scale": { "eval": "'10000'"}        
+                    },
+                    "geomapping":{
+                        "geom": {
+                            "geom": {
+                                "transform": "ST_Translate(ST_Force3D(${}), 0, 0, -1000)"
+                            }
+                        }
+                    },
+                    "fetched_fields":[
+                        "coastline_type"
                     ]
                 }
             }
