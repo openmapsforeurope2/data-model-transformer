@@ -1,0 +1,504 @@
+{
+    "country_code": "pl",
+    "source_srid": "2180",
+    "target_srid": "3035",
+    "target_country_field": "country",
+    "target_tables": {
+        "watercourse_link": {
+            "mock": false,
+            "comment": "SWRS_L and SWKN_L: vector direction = gravitational flow direction (Rozporzadzenie 2021, Zal. 1) -> flow_direction 'in_direction'. SWRM_L has neither STATUSEKSPLOATACJI, CECHAGEOMETRII nor IDENTYFIKATORMPHP.",
+            "source_tables": {
+                "ot_swrs_l": {
+                    "mock": false,
+                    "where": "",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "level": { "function": "pl_xx_vertical_position" },
+                        "persistence": { "eval": "'void_unk'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "flow_direction": { "eval": "'in_direction'" },
+                        "stream_order": { "eval": "'void_unk'" },
+                        "hydro_identifier": { "eval": "data['identyfikatormphp'] if data['identyfikatormphp'] is not None and data['identyfikatormphp'] != '' else 'void_unk'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "origin": { "eval": "'natural'" },
+                        "fictitious": { "eval": "'true' if data['cechageometrii'] == 'sztuczny łącznik' else 'false'" },
+                        "tent_network": { "eval": "'void_unk'" },
+                        "cemt_class": { "eval": "'void_unk'" },
+                        "navigable": { "eval": "'true' if data['statuseksploatacji'] == 'żeglowny' else ('false' if data['statuseksploatacji'] == 'nieżeglowny' else 'void_unk')" },
+                        "width_lower_range": { "function": "pl_hy_width_lower_range" },
+                        "width_upper_range": { "function": "pl_hy_width_upper_range" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "polozenie",
+                        "szerokosc",
+                        "nazwa",
+                        "statuseksploatacji",
+                        "cechageometrii",
+                        "identyfikatormphp",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                },
+                "ot_swkn_l": {
+                    "mock": false,
+                    "where": "",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "level": { "function": "pl_xx_vertical_position" },
+                        "persistence": { "eval": "'void_unk'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "flow_direction": { "eval": "'in_direction'" },
+                        "stream_order": { "eval": "'void_unk'" },
+                        "hydro_identifier": { "eval": "data['identyfikatormphp'] if data['identyfikatormphp'] is not None and data['identyfikatormphp'] != '' else 'void_unk'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "origin": { "eval": "'man_made'" },
+                        "fictitious": { "eval": "'true' if data['cechageometrii'] == 'sztuczny łącznik' else 'false'" },
+                        "tent_network": { "eval": "'void_unk'" },
+                        "cemt_class": { "eval": "'void_unk'" },
+                        "navigable": { "eval": "'true' if data['statuseksploatacji'] == 'żeglowny' else ('false' if data['statuseksploatacji'] == 'nieżeglowny' else 'void_unk')" },
+                        "width_lower_range": { "function": "pl_hy_width_lower_range" },
+                        "width_upper_range": { "function": "pl_hy_width_upper_range" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "polozenie",
+                        "szerokosc",
+                        "nazwa",
+                        "statuseksploatacji",
+                        "cechageometrii",
+                        "identyfikatormphp",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                },
+                "ot_swrm_l": {
+                    "mock": false,
+                    "where": "",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "level": { "function": "pl_xx_vertical_position" },
+                        "persistence": { "eval": "'void_unk'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "flow_direction": { "eval": "'void_unk'" },
+                        "stream_order": { "eval": "'void_unk'" },
+                        "hydro_identifier": { "eval": "'void_unk'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "origin": { "eval": "'man_made'" },
+                        "fictitious": { "eval": "'false'" },
+                        "tent_network": { "eval": "'void_unk'" },
+                        "cemt_class": { "eval": "'void_unk'" },
+                        "navigable": { "eval": "'void_unk'" },
+                        "width_lower_range": { "function": "pl_hy_width_lower_range" },
+                        "width_upper_range": { "function": "pl_hy_width_upper_range" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "polozenie",
+                        "szerokosc",
+                        "nazwa",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "hydro_node": {
+            "mock": true,
+            "comment": "Only springs are available as nodes in BDOT10k. Junction/outlet/boundary nodes need preprocessing (see report).",
+            "source_tables": {
+                "ot_oipr_p": {
+                    "mock": false,
+                    "where": "rodzaj = (chr(378) || 'r' || chr(243) || 'd' || chr(322) || 'o')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "hydro_node_category": { "eval": "'source'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "nazwa",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "dam_area": {
+            "mock": true,
+            "comment": "Deviation from mapping table: 'jaz' (weir) also included (table: only 'zapora'); BDOT10k BUHD_A contains 1 weir polygon in woj. 14.",
+            "source_tables": {
+                "ot_buhd_a": {
+                    "mock": false,
+                    "where": "rodzaj IN ('zapora', 'jaz')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "'void_unk'" },
+                        "name": { "eval": "'{}'" },
+                        "label": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "dam_line": {
+            "mock": true,
+            "source_tables": {
+                "ot_buhd_l": {
+                    "mock": false,
+                    "where": "rodzaj IN ('zapora', 'jaz')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "'void_unk'" },
+                        "name": { "eval": "'{}'" },
+                        "label": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "dam_point": {
+            "mock": true,
+            "comment": "No point features for dams in BDOT10k.",
+            "source_tables": {}
+        },
+        "falls_line": {
+            "mock": true,
+            "comment": "No 'wodospad' objects in woj. 14 (Mazowieckie) - expected only in mountain regions.",
+            "source_tables": {
+                "ot_oipr_l": {
+                    "mock": false,
+                    "where": "rodzaj = 'wodospad'",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "nazwa",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "falls_point": {
+            "mock": true,
+            "comment": "No point features for falls in BDOT10k.",
+            "source_tables": {}
+        },
+        "lock_area": {
+            "mock": true,
+            "source_tables": {
+                "ot_buhd_a": {
+                    "mock": false,
+                    "where": "rodzaj = (chr(347) || 'luza')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "'void_unk'" },
+                        "name": { "eval": "'{}'" },
+                        "label": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "lock_line": {
+            "mock": true,
+            "comment": "Deviation from mapping table: table says 'no direct equivalent', but BUHD_L contains lines with RODZAJ = 'śluza' (5 objects in woj. 14).",
+            "source_tables": {
+                "ot_buhd_l": {
+                    "mock": false,
+                    "where": "rodzaj = (chr(347) || 'luza')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "'void_unk'" },
+                        "name": { "eval": "'{}'" },
+                        "label": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "lock_point": {
+            "mock": true,
+            "comment": "No point features for locks in BDOT10k.",
+            "source_tables": {}
+        },
+        "shoreline_construction_line": {
+            "mock": true,
+            "comment": "BUUO_L 'ściana oporowa' and 'umocnienie brzegu' have no equivalent in the ECRM code list and are not transferred.",
+            "source_tables": {
+                "ot_buuo_l": {
+                    "mock": false,
+                    "where": "rodzaj IN ('falochron', 'ostroga')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "shoreline_construction_type": { "eval": "'breakwater' if data['rodzaj'] == 'falochron' else ('groin' if data['rodzaj'] == 'ostroga' else 'void_unk')" },
+                        "name": { "eval": "'{}'" },
+                        "label": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "rodzaj",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                },
+                "ot_oior_l": {
+                    "mock": false,
+                    "where": "rodzaj = 'pomost lub molo'",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "shoreline_construction_type": { "eval": "'recreational_pier'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Force3D(${}, -1000)" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "nazwa",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "drainage_basin": {
+            "mock": true,
+            "comment": "No equivalent in BDOT10k (catchments are held in MPHP10 by Wody Polskie).",
+            "source_tables": {}
+        },
+        "glacier_snowfield": {
+            "mock": true,
+            "comment": "No equivalent in BDOT10k (no glaciers in Poland).",
+            "source_tables": {}
+        },
+        "shore": {
+            "mock": true,
+            "comment": "No equivalent in BDOT10k.",
+            "source_tables": {}
+        },
+        "shoreline": {
+            "mock": true,
+            "comment": "No equivalent in BDOT10k; would have to be derived from OT_PTWP_A boundaries (preprocessing, see report).",
+            "source_tables": {}
+        },
+        "standing_water": {
+            "mock": false,
+            "source_tables": {
+                "ot_ptwp_a": {
+                    "mock": false,
+                    "where": "rodzaj IN (('woda stoj' || chr(261) || 'ca'), 'woda morska')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "data['identyfikatormphp'] if data['identyfikatormphp'] is not None and data['identyfikatormphp'] != '' else 'void_unk'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "persistence": { "eval": "'void_unk'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "origin": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "nazwa",
+                        "identyfikatormphp",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "watercourse_area": {
+            "mock": false,
+            "source_tables": {
+                "ot_ptwp_a": {
+                    "mock": false,
+                    "where": "rodzaj = ('woda p' || chr(322) || 'yn' || chr(261)|| 'ca')",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "hydro_identifier": { "eval": "data['identyfikatormphp'] if data['identyfikatormphp'] is not None and data['identyfikatormphp'] != '' else 'void_unk'" },
+                        "name": { "function": "pl_xx_name" },
+                        "label": { "eval": "data['nazwa'] if data['nazwa'] is not None and data['nazwa'] != '' else 'void_unk'" },
+                        "persistence": { "eval": "'void_unk'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "origin": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "nazwa",
+                        "identyfikatormphp",
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        },
+        "wetland": {
+            "mock": true,
+            "comment": "Both RODZAJ values ('bagno', 'teren podmokły') are transferred, as in the mapping table.",
+            "source_tables": {
+                "ot_oimk_a": {
+                    "mock": false,
+                    "where": "",
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "tidal": { "eval": "'void_unk'" },
+                        "local_name": { "eval": "'void_unk'" },
+                        "w_national_identifier": { "eval": "data['przestrzennazw'] + '.' + data['lokalnyid']" },
+                        "xy_source": { "eval": "'nmca'" },
+                        "z_source": { "eval": "'void_unk'" },
+                        "w_release": { "eval": "1" },
+                        "w_scale": { "eval": "'10000'" }
+                    },
+                    "geomapping": {
+                        "geom": {
+                            "geom": { "transform": "ST_Multi(ST_Force3D(${}, -1000))" }
+                        }
+                    },
+                    "fetched_fields": [
+                        "przestrzennazw",
+                        "lokalnyid"
+                    ]
+                }
+            }
+        }
+    }
+}
