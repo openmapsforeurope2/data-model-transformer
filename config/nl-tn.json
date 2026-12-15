@@ -19,8 +19,15 @@
                         "vertical_level": { "eval": "data['hoogteniveau'] if data['hoogteniveau'] is not None else -32768" },
                         "street_name": { "function": "nl_xx_name" },
                         "road_surface_category": { "eval": "'unpaved' if data['verhardingstype'] == 'onverhard' else 'paved' if data['verhardingstype'] is not None else 'void_unk'" },           
+                        "maximum_height": { "eval": "'-32768'" },
+                        "maximum_length": { "eval": "'-32768'" },
+                        "maximum_width": { "eval": "'-32768'" },
+                        "maximum_total_weight": { "eval": "'-32768'" },
+                        "maximum_single_axle_weight": { "eval": "'-32768'" },
+                        "maximum_double_axle_weight": { "eval": "'-32768'" },
+                        "maximum_triple_axle_weight": { "eval": "'-32768'" },
                         "condition_of_facility": { "function": "nl_tn_roadlink_condition_of_facility" },                    
-                        "road_national_road_code": { "function": "nl_tn_roadlink_national_road_code" },
+                        "national_road_code": { "function": "nl_tn_roadlink_national_road_code" },
                         "road_name": { "function": "nl_xx_name" },
                         "road_european_route_number": { "eval": "data['ewegnummer'] if data['ewegnummer'] is not None else 'void_unk'" },
                         "w_national_identifier": { "eval": "data['namespace'] + data['lokaalid']" },
@@ -320,7 +327,7 @@
                         "name":  { "function": "nl_xx_name" },
                         "aerodrome_category": { "eval": "'domestic_national' if data['soortnaam'] == 'vliegveld' else 'international' if data['soortnaam'] == 'luchthaven' else 'void_unk'"},
                         "aerodrome_type": { "eval": "'aerodrome_heliport' if data['typefunctioneelgebied'] == 'helikopterlandingsterrein' else 'void_airport'"},
-                        "use_restriction": { "eval": "'reserved_for_military' if data['soortnaam'] == 'vliegbasis' else 'void_unk'"},
+                        "use_restriction": { "eval": "'military' if data['soortnaam'] == 'vliegbasis' else 'void_unk'"},
                         "w_national_identifier": { "eval": "data['namespace'] + data['lokaalid']" },
                         "xy_source": { "eval": "'nmca'"},
                         "z_source": { "eval": "'void_unk'"},
@@ -356,7 +363,7 @@
                         "name":  { "function": "nl_xx_name" },
                         "aerodrome_category": { "eval": "'domestic_national' if data['soortnaam'] == 'vliegveld' else 'international' if data['soortnaam'] == 'luchthaven' else 'void_unk'"},
                         "aerodrome_type": { "eval": "'aerodrome_heliport' if data['typefunctioneelgebied'] == 'helikopterlandingsterrein' else 'void_airport'"},
-                        "use_restriction": { "eval": "'reserved_for_military' if data['soortnaam'] == 'vliegbasis' else 'void_unk'"},
+                        "use_restriction": { "eval": "'military' if data['soortnaam'] == 'vliegbasis' else 'void_unk'"},
                         "w_national_identifier": { "eval": "data['namespace'] + data['lokaalid']" },
                         "xy_source": { "eval": "'ome2'"},
                         "z_source": { "eval": "'void_unk'"},
@@ -439,37 +446,6 @@
                         "lokaalid",
                         "naamnl",
                         "naamfries"
-                    ]
-                }
-            }
-        },
-        "runway_line":{
-            "mock": false,
-            "source_tables":{
-                "top10nl_wegdeel_hartlijn": {
-                    "mock": false,
-                    "where": "typeweg = 'startbaan, landingsbaan'",
-                    "mapping": {
-                        "country": { "eval": "'${country_code}'" },
-                        "surface_composition": { "eval": "'void_unpaved' if data['verhardingstype'] == 'onverhard' else 'void_hard' if data['verhardingstype'] is not None else 'void_unk'" },
-                        "w_national_identifier": { "eval": "data['namespace'] + data['lokaalid']" },
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'void_unk'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}  
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom":{
-                                "transform": "ST_Multi(ST_Force3D(${},-1000))"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "typeweg",
-                        "namespace",
-                        "lokaalid",
-                        "verhardingstype"
                     ]
                 }
             }

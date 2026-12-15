@@ -1,5 +1,7 @@
 # def function_name(context):
 
+    country = 'void_unk' if 'country' not in context['data'] or context['data'] == '' or context['data'] is None else context['data']['country']
+
     if 'name' in context['data']:
         name = context['data']['name']
     elif 'name_bauten' in context['data']:
@@ -13,11 +15,12 @@
         name = name.replace('"', '')
         name_list.append({
             "spelling": name,
-            "language": "ger",
+            "language": "ger",          
             "script": "latn",
             "name_status": "official",
             "nativeness": "endonym",
             "spelling_latn": name,
+            "country": country,
             "display": 1
         })
     
@@ -35,10 +38,12 @@
             name_list.append({
                 "spelling": variantname,
                 "language": "ger",
+                "country": "at",
                 "script": "latn",
                 "name_status": "other",
                 "nativeness": nativeness,
                 "spelling_latn": variantname,
+                "country": country,
                 "display": 0
             })
 

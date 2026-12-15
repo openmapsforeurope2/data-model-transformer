@@ -4,7 +4,7 @@
     "target_srid": "3035",
     "target_country_field": "country",
     "target_tables": {
-        "road_link_up":{
+        "road_link":{
             "mock": false,
             "source_tables":{
                 "roadlink": {
@@ -15,17 +15,23 @@
                         "form_of_way": { "function": "inspire_tn_roadlink_form_of_way" },
                         "functional_road_class": { "function": "inspire_tn_roadlink_functional_road_class" },
                         "number_of_lanes": { "function": "inspire_tn_roadlink_number_of_lanes" },
-                        "vertical_position": { "function": "inspire_tn_vertical_position" },
+                        "vertical_position": { "function": "inspire_xx_vertical_position" },
                         "vertical_level": { "eval": "'void_unk'" },
-                        "street_name": { "function": "inspire_tn_name" },
+                        "street_name": { "function": "inspire_xx_name" },
                         "road_surface_category": { "eval": "'void_unk'" },
                         "traffic_flow_direction": { "eval": "'void_unk'" },
                         "access_restriction": { "function": "inspire_tn_roadlink_access_restriction" },
-                        "restriction_for_vehicles": { "eval": "{}"},
+                        "maximum_height": { "eval": "'-32768'" },
+                        "maximum_length": { "eval": "'-32768'" },
+                        "maximum_width": { "eval": "'-32768'" },
+                        "maximum_total_weight": { "eval": "'-32768'" },
+                        "maximum_single_axle_weight": { "eval": "'-32768'" },
+                        "maximum_double_axle_weight": { "eval": "'-32768'" },
+                        "maximum_triple_axle_weight": { "eval": "'-32768'" },
                         "condition_of_facility": { "function": "inspire_tn_condition_of_facility" },
                         "w_national_identifier": "gml_id",
-                        "road_national_road_code": { "eval": "data['nationalroadcode'] if 'nationalroadcode' in data and data['nationalroadcode'] is not None and data['nationalroadcode'] != '' else 'void_unk'" },
-                        "road_european_route_number":{ "eval": "data['europeanroutenumber'] if 'europeanroutenumber' in data and data['europeanroutenumber'] is not None and data['europeanroutenumber'] != '' else 'void_unk'" },
+                        "national_road_code": { "eval": "data['nationalroadcode'] if 'nationalroadcode' in data and data['nationalroadcode'] is not None and data['nationalroadcode'] != '' else 'void_unk'" },
+                        "european_route_number":{ "eval": "data['europeanroutenumber'] if 'europeanroutenumber' in data and data['europeanroutenumber'] is not None and data['europeanroutenumber'] != '' else 'void_unk'" },
                         "road_name":{ "eval": "{}" },
                         "xy_source": { "eval": "'nmca'"},
                         "z_source": { "eval": "'void_unk'"},
@@ -56,16 +62,16 @@
             }
         },
         "railway_link":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "railwaylink":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"  },
                         "type": { "function": "inspire_tn_railwaylink_railway_type" },
                         "number_of_tracks": { "eval": "'-32768'" },
-                        "vertical_position": { "function": "inspire_tn_vertical_position" },
+                        "vertical_position": { "function": "inspire_xx_vertical_position" },
                         "electrified": { "eval": "'void_unk'" },
                         "railway_line_name":  { "eval": "{}" },
                         "w_national_identifier": "gml_id",
@@ -91,14 +97,14 @@
             }
         },
         "railway_station_area":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "railwaystationarea":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"  },
-                        "name":  { "function": "inspire_tn_name" },
+                        "name":  { "function": "inspire_xx_name" },
                         "station_code": { "eval": "'void_unk'" },
                         "railway_use": { "eval": "'void_unk'" },
                         "w_national_identifier": "gml_id",
@@ -122,14 +128,14 @@
             }
         },
         "railway_station_point":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "railwaystationnode":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"  },
-                        "name":  { "function": "inspire_tn_name" },
+                        "name":  { "function": "inspire_xx_name" },
                         "station_code": { "eval": "'void_unk'" },
                         "railway_use": { "eval": "'void_unk'" },
                         "w_national_identifier": "gml_id",
@@ -152,10 +158,10 @@
             }
         },
         "road_service_area":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "roadservicearea":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
@@ -182,10 +188,10 @@
             }
         },
         "road_service_point":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "roadservicearea":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
@@ -210,12 +216,12 @@
                     ]
                 },
                 "roadnode_electricalchargingstations":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
                         "type": { "function": "inspire_tn_road_service_type" },
-                        "name":  { "function": "inspire_tn_name" },
+                        "name":  { "function": "inspire_xx_name" },
                         "w_national_identifier": "gml_id",
                         "xy_source": { "eval": "'nmca'"},
                         "z_source": { "eval": "'void_unk'"},
@@ -236,7 +242,7 @@
                     ]
                 },
                 "roadservicepoint_busstation":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
@@ -262,10 +268,10 @@
             }
         }, 
         "road_node":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "roadnode_electricalchargingstations":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
@@ -290,7 +296,7 @@
                     ]
                 },
                 "roadnode_levelcrossing":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},
@@ -317,10 +323,10 @@
             }
         },     
         "runway_area":{
-            "mock": true,
+            "mock": false,
             "source_tables":{
                 "runwayarea":{
-                    "mock": true,
+                    "mock": false,
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'"},

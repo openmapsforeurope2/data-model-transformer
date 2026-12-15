@@ -37,6 +37,7 @@ def run(
 
                             ligne = ligne.replace("\\\\","\\")
                             data = json.loads(ligne)
+                            data['country'] = conf['country_code']
 
                             insertStatement = getInsertStatement( data, table_conf, count, importPath, functions, nohistory)
                             outFile.write(insertStatement.encode('utf8').decode()+"\n")

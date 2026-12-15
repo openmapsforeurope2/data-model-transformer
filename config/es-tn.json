@@ -23,11 +23,17 @@
                         "road_surface_category": { "eval": "'paved' if data['firme'] in [1,4] else 'unpaved' if data['firme'] in [2,3] else 'void_unk'" },
                         "traffic_flow_direction": { "eval": "'both_directions' if data['sentido'] == 2 else 'in_direction' if data['sentido'] == 1 else 'void_unk'" },
                         "access_restriction": { "eval": "'public_access' if data['acceso'] == 1 else 'toll' if data['acceso'] == 2 else 'void_unk'" },
-                        "restriction_for_vehicles": { "eval": "{}"},
+                        "maximum_height": { "eval": "'-32768'" },
+                        "maximum_length": { "eval": "'-32768'" },
+                        "maximum_width": { "eval": "'-32768'" },
+                        "maximum_total_weight": { "eval": "'-32768'" },
+                        "maximum_single_axle_weight": { "eval": "'-32768'" },
+                        "maximum_double_axle_weight": { "eval": "'-32768'" },
+                        "maximum_triple_axle_weight": { "eval": "'-32768'" },
                         "speed_limit": { "eval": "'-32768'" },
                         "condition_of_facility": { "eval": "'functional' if data['estadofis'] == 1 else 'under_construction' if data['estadofis'] == 2 else 'disused' if data['estadofis'] == 3 else 'void_unk'" },
-                        "road_national_road_code": { "function": "es_tn_roadlink_national_road_code" },
-                        "road_european_route_number":{ "function": "es_tn_roadlink_european_route_number" },
+                        "national_road_code": { "function": "es_tn_roadlink_national_road_code" },
+                        "european_route_number":{ "function": "es_tn_roadlink_european_route_number" },
                         "road_name": { "function": "es_tn_road_name"},
                         "road_label": { "function" : "es_tn_road_label"},
                         "w_national_identifier": "id_tramo",
@@ -165,7 +171,6 @@
                     "where": "",
                     "mapping": {
                         "country": { "eval": "'${country_code}'" },
-                        "link_to_road": { "eval" : "data['id_vial'] if data['id_vial'] is not None and data['id_vial'] != '' and data['id_vial'] != '-997' and data['id_vial'] != '-998' else 'void_unk'" },
                         "code": { "eval": "data['id_porpk'] if data['id_porpk'] is not None and data['id_porpk'] != '' and data['id_porpk'] != '-997' and data['id_porpk'] != '-998' else 'void_unk'" },      
                         "distance": { "eval" : "data['numero'] if data['numero'] is not None and data['numero'] != '' and data['numero'] != '-997' and data['numero'] != '-998' else 'void_unk'"},      
                         "w_national_identifier": "id_porpk",
@@ -184,39 +189,6 @@
                     "fetched_fields":[
                         "id_porpk",
                         "id_vial",
-                        "numero"
-                    ]
-                }
-            }
-        },
-        "road":{
-            "mock": true,
-            "source_tables":{
-                "ome2_vial_with_geom":{
-                    "mock": true,
-                    "where": "",
-                    "mapping": {
-                        "country": { "function": "fr_country_code" },
-                        "road_name":  { "function": "fr_xx_name" },
-                        "national_road_code": { "eval": "data['numero'] if data['numero'] is not None and data['numero'] != '' and data['numero'] != '-997' and data['numero'] != '-998' and not(data['numero'].startswith('E')) else 'void_unk'"},
-                        "european_route_number": { "eval": "data['numero'] if  data['numero'] != '' and data['numero'] != '-997' and data['numero'] != '-998' and data['numero'].startswith('E') else 'void_unk'"},
-                        "w_national_identifier": "id_vial",
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'nmca'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}    
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geom": {
-                                "transform": "ST_Force3D(${}, -1000)"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "date_d_apparition",
-                        "gcms_territoire",
-                        "toponyme",
                         "numero"
                     ]
                 }
@@ -345,38 +317,6 @@
                 }
             }
         },
-        "railway_line":{
-            "mock": true,
-            "source_tables":{
-                "voie_ferree_nommee":{
-                    "mock": true,
-                    "where": "NOT gcms_detruit",
-                    "mapping": {
-                        "country": { "function": "fr_country_code" },
-                        "railway_line_name":  { "function": "fr_xx_name" },
-                        "railway_line_code": { "eval": "'void_unk'"},
-                        "w_national_identifier": "cleabs",
-                        "xy_source": { "eval": "'nmca'"},
-                        "z_source": { "eval": "'nmca'"},
-                        "w_release": { "eval": "1"},
-                        "w_scale": { "eval": "'10000'"}    
-                    },
-                    "geomapping":{
-                        "geom": {
-                            "geometrie_ge": {
-                                "transform": "ST_Force3D(${}, -1000)"
-                            }
-                        }
-                    },
-                    "fetched_fields":[
-                        "date_d_apparition",
-                        "gcms_territoire",
-                        "toponyme",
-                        "date_d_apparition"
-                    ]
-                }
-            }
-        },
         "aerodrome_area":{
             "mock": true,
             "source_tables":{
@@ -391,7 +331,7 @@
                         "label": { "eval": "data['nombre'] if data['nombre'] is not None and data['nombre'] != '' and data['nombre'] != '-997' and data['nombre'] != '-998' else 'void_unk'" },
                         "aerodrome_category": { "eval": "'domestic_national' if data['categoria'] == 2 else 'international' if data['categoria'] == 1 else 'recreational' if data['categoria'] == 5 else 'void_unk'"},
                         "aerodrome_type": { "eval": "'aerodrome_heliport' if data['t_aerodro'] == 2 else 'aerodrome_only' if data['t_aerodro'] == 1 else 'heliport_only' if data['t_aerodro'] == 3 else 'void_unk'"},
-                        "use_restriction": { "eval": "'reserved_for_military' if data['uso'] == 2 else 'civilian' if data['uso'] == 1 else 'mixed' if data['uso'] == 3 else 'void_unk'"},
+                        "use_restriction": { "eval": "'military' if data['uso'] == 2 else 'civilian' if data['uso'] == 1 else 'mixed' if data['uso'] == 3 else 'void_unk'"},
                         "condition_of_facility": { "eval": "'disused' if data['estadofis'] == 3 else 'functional' if data['estadofis'] == 1 else 'void_unk'"},
                         "w_national_identifier": "id_area",
                         "xy_source": { "eval": "'nmca'"},
@@ -433,7 +373,7 @@
                         "label": { "eval": "data['nombre'] if data['nombre'] is not None and data['nombre'] != '' and data['nombre'] != '-997' and data['nombre'] != '-998' else 'void_unk'" },
                         "aerodrome_category": { "eval": "'domestic_national' if data['categoria'] == 2 else 'international' if data['categoria'] == 1 else 'recreational' if data['categoria'] == 5 else 'void_unk'"},
                         "aerodrome_type": { "eval": "'aerodrome_heliport' if data['t_aerodro'] == 2 else 'aerodrome_only' if data['t_aerodro'] == 1 else 'heliport_only' if data['t_aerodro'] == 3 else 'void_unk'"},
-                        "use_restriction": { "eval": "'reserved_for_military' if data['uso'] == 2 else 'civilian' if data['uso'] == 1 else 'mixed' if data['uso'] == 3 else 'void_unk'"},
+                        "use_restriction": { "eval": "'military' if data['uso'] == 2 else 'civilian' if data['uso'] == 1 else 'mixed' if data['uso'] == 3 else 'void_unk'"},
                         "condition_of_facility": { "eval": "'disused' if data['estadofis'] == 3 else 'functional' if data['estadofis'] == 1 else 'void_unk'"},
                         "w_national_identifier": "id_aerodro",
                         "xy_source": { "eval": "'ome2'"},
