@@ -25,9 +25,10 @@
 
     if rgs is not None and str(rgs).strip() != "" and spr is not None and str(spr).strip() != "":
         spelling = str(rgs).strip()
+        language = str(spr).strip() if spr is not None and str(spr).strip() != "" else "void_unk"
         name_list.append({
             "spelling": spelling,
-            "language": str(spr).strip(),
+            "language": language,
             "script": "latn",
             "name_status": REGIONAL_STATUS,
             "nativeness": "endonym",

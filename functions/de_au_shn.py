@@ -36,8 +36,8 @@
 
     # =============================================================================================
     # VALID ONLY UNTIL 31.12.2025 (delete afterwards)
-    # (VG25-Dokumentation 2.3.1: die beiden gemeindefreien Gebiete in Schleswig-Holstein bestehen nur noch
-    #  bis 31.12.2025). Sie gehoeren zu einem Amt, was der ARS nicht abbildet:
+    # (VG25 Documentation 2.3.1: the two unincorporated areas in Schleswig-Holstein will only exist
+    # until 31 December 2025). They belong to an administrative district which is not represented in the ARS:
     #   Sachsenwald (Forstgutsbezirk) ARS 010539105105 -> Amt Hohe Elbgeest (ARS 010535323) -> V-Teil 323
     #   Buchholz (Forstgutsbezirk)    ARS 010609014014 -> Amt Leezen        (ARS 010605053) -> V-Teil 053
     TEMP_V_PART = {'010539105105': '323', '010609014014': '053'}
