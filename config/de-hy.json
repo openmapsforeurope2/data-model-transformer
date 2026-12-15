@@ -459,6 +459,35 @@
                 }
             }
         },
+        "coastline":{
+            "mock": false,
+            "source_tables":{
+                "gew01_f_coastline": {
+                    "mock": false,
+                    "mapping": {
+                        "country": { "eval": "'${country_code}'" },
+                        "coastline_type": { "eval": "data['coastline_type']" },
+                        "water_level":{ "eval": "'void_unk'" },
+                        "origin": { "eval" : "'void_unk'"},
+                        "w_national_identifier": { "eval": "'void_unk'" },
+                        "xy_source": { "eval": "'nmca'"},
+                        "z_source": { "eval": "'void_unk'"},
+                        "w_release": { "eval": "1"},
+                        "w_scale": { "eval": "'10000'"}        
+                    },
+                    "geomapping":{
+                        "geom": {
+                            "geom": {
+                                "transform": "ST_Translate(ST_Force3D(${}), 0, 0, -1000)"
+                            }
+                        }
+                    },
+                    "fetched_fields":[
+                        "coastline_type"
+                    ]
+                }
+            }
+        },
         "standing_water":{
             "mock": false,
             "source_tables":{
