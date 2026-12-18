@@ -1,3 +1,13 @@
+## [1.1.2] - 2026-12-18
+### Added
+- NTR
+
+### Changed
+- Updated de and pl configurations
+
+### Fixed
+- NTR
+
 ## [1.1.1] - 2026-11-12
 ### Added
 - NTR
